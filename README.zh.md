@@ -1,6 +1,8 @@
-# ts-result
+# rusty-result-kit
 
-`ts-result` 是一个轻量的 `Result<T, E>` 容器，帮助你在 TypeScript 项目里显式描述成功与失败的结果，而不用处处抛异常，同时保留 Rust `Result` 的使用体验。
+[English Document](./README.md)
+
+`rusty-result-kit` 是一个轻量的 `Result<T, E>` 容器，帮助你在 TypeScript 项目里显式描述成功与失败的结果，而不用处处抛异常，同时保留 Rust `Result` 的使用体验。
 
 ## 特性
 
@@ -14,11 +16,11 @@
 任选常用的包管理器：
 
 ```bash
-pnpm add ts-result
+pnpm add rusty-result-kit
 # 或者
-yarn add ts-result
+yarn add rusty-result-kit
 # 或者
-npm install ts-result
+npm install rusty-result-kit
 ```
 
 ## 快速上手
@@ -26,7 +28,7 @@ npm install ts-result
 将可能抛错的逻辑包装成 `Result`，让调用方显式处理失败场景：
 
 ```ts
-import { Result } from 'ts-result';
+import { Result } from 'rusty-result-kit';
 
 function parseCount(input: string): Result<number, Error> {
   return Result.from(() => {
@@ -146,9 +148,9 @@ function parsePositiveInt(input: string): Result<number, ParseError> {
 包内提供多种构建产物，可根据你的工具链自由选择：
 
 - 默认导出为 ESM（`import`）。
-- CommonJS 使用 `require('ts-result')`。
-- 浏览器可直接通过 `ts-result/umd` 使用 UMD 版本。
-- 临时脚本场景可以引入 `ts-result/iife` 的 IIFE 构建文件。
-- 所有类型声明都位于 `ts-result` 或 `ts-result/index.d.ts`。
+- CommonJS 使用 `require('rusty-result-kit')`。
+- 浏览器可直接通过 `rusty-result-kit/umd` 使用 UMD 版本。
+- 临时脚本场景可以引入 `rusty-result-kit/iife` 的 IIFE 构建文件。
+- 所有类型声明都位于 `rusty-result-kit` 或 `rusty-result-kit/index.d.ts`。
 
 实现本身体积小且无副作用，打包工具能很好地进行 tree shaking。

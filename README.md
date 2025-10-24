@@ -1,6 +1,8 @@
-# ts-result
+# rusty-result-kit
 
-`ts-result` provides a lightweight `Result<T, E>` container for TypeScript projects so you can model fallible operations without throwing exceptions everywhere. It mirrors the ergonomics of Rust's `Result` while staying tiny and dependency-free.
+[中文文档](./README.zh.md)
+
+`rusty-result-kit` provides a lightweight `Result<T, E>` container for TypeScript projects so you can model fallible operations without throwing exceptions everywhere. It mirrors the ergonomics of Rust's `Result` while staying tiny and dependency-free.
 
 ## Features
 
@@ -14,11 +16,11 @@
 Choose your favourite package manager:
 
 ```bash
-pnpm add ts-result
+pnpm add rusty-result-kit
 # or
-yarn add ts-result
+yarn add rusty-result-kit
 # or
-npm install ts-result
+npm install rusty-result-kit
 ```
 
 ## Quick Start
@@ -26,7 +28,7 @@ npm install ts-result
 Wrap potentially throwing code and make consumers handle failures explicitly:
 
 ```ts
-import { Result } from 'ts-result';
+import { Result } from 'rusty-result-kit';
 
 function parseCount(input: string): Result<number, Error> {
   return Result.from(() => {
@@ -145,10 +147,10 @@ TypeScript infers `Result<number, ParseError>` for every helper chained after `p
 
 The package exports multiple build artifacts so you can choose what works best for your tooling:
 
-- ES modules at `ts-result` (default `import`).
-- CommonJS at `ts-result` via `require`.
-- Browser-ready UMD bundle at `ts-result/umd`.
-- Minified IIFE bundle at `ts-result/iife` for quick `<script>` usage.
-- Type definitions at `ts-result` or `ts-result/index.d.ts`.
+- ES modules at `rusty-result-kit` (default `import`).
+- CommonJS at `rusty-result-kit` via `require`.
+- Browser-ready UMD bundle at `rusty-result-kit/umd`.
+- Minified IIFE bundle at `rusty-result-kit/iife` for quick `<script>` usage.
+- Type definitions at `rusty-result-kit` or `rusty-result-kit/index.d.ts`.
 
 Tree-shaking works out of the box because the implementation is small and side-effect free.

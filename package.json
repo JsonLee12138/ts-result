@@ -1,16 +1,23 @@
 {
-  "name": "ts-result",
+  "name": "rusty-result-kit",
   "version": "0.0.1",
   "description": "Lightweight Result<T, E> helpers like Rust's Result for modeling fallible TypeScript code without exceptions.",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://github.com/JsonLee12138/ts-result#readme",
+  "keywords": [
+    "result",
+    "typescript",
+    "rust",
+    "error-handling",
+    "functional"
+  ],
+  "homepage": "https://github.com/JsonLee12138/rusty-result-kit#readme",
   "bugs": {
-    "url": "https://github.com/JsonLee12138/ts-result/issues"
+    "url": "https://github.com/JsonLee12138/rusty-result-kit/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/JsonLee12138/ts-result.git"
+    "url": "git+https://github.com/JsonLee12138/rusty-result-kit.git"
   },
   "author": "Json Lee <lijunsong2@gmail.com>",
   "files": [
