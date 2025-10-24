@@ -1,0 +1,52 @@
+{
+  "name": "ts-result",
+  "version": "0.0.1",
+  "description": "Lightweight Result<T, E> helpers like Rust's Result for modeling fallible TypeScript code without exceptions.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/JsonLee12138/ts-result#readme",
+  "bugs": {
+    "url": "https://github.com/JsonLee12138/ts-result/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JsonLee12138/ts-result.git"
+  },
+  "author": "Json Lee <lijunsong2@gmail.com>",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/es/index.mjs",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/umd/index.js",
+  "jsdelivr": "./dist/umd/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/es/index.mjs",
+      "require": "./dist/cjs/index.cjs",
+      "default": "./dist/es/index.mjs"
+    },
+    "./umd": {
+      "default": "./dist/umd/index.js"
+    },
+    "./iife": {
+      "default": "./dist/iife/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.1",
+    "bumpp": "^10.3.1",
+    "tsdown": "^0.15.9",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.1"
+  }
+}
