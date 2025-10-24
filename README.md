@@ -1,6 +1,13 @@
 # ts-result
 
-`ts-result` provides a lightweight `Result<T, E>` container for TypeScript projects so you can model fallible operations without throwing exceptions everywhere.
+`ts-result` provides a lightweight `Result<T, E>` container for TypeScript projects so you can model fallible operations without throwing exceptions everywhere. It mirrors the ergonomics of Rust's `Result` while staying tiny and dependency-free.
+
+## Features
+
+- Type-safe success or failure container with a discriminated API (`ok` / `err`).
+- Works for synchronous and asynchronous code via `from`, `fromAsync`, and `fromPromise` helpers.
+- Fluent transformations (`map`, `mapErr`, `mapAsync`) and fallbacks (`unwrap`, `unwrapOr`, `expect`).
+- Zero runtime dependencies and multiple distribution targets (ESM, CJS, UMD, IIFE) with bundled typings.
 
 ## Installation
 
@@ -15,6 +22,8 @@ npm install ts-result
 ```
 
 ## Quick Start
+
+Wrap potentially throwing code and make consumers handle failures explicitly:
 
 ```ts
 import { Result } from 'ts-result';
@@ -36,7 +45,9 @@ const count = parseCount('3')
 const fallback = parseCount('oops').unwrapOr(0); // -> 0
 ```
 
-## Handling Errors Explicitly
+## Handle Errors Explicitly
+
+Convert async code into a `Result` and branch on success or failure without try/catch noise:
 
 ```ts
 const result = await Result.fromAsync(async () => {
@@ -56,10 +67,88 @@ const data = result.match({
 });
 ```
 
-## API Highlights
+## Pattern Matching and Side Effects
 
-- `Result.ok(value)` / `Result.err(error)` create explicit success or failure results.
-- `Result.from(fn)` and `Result.fromAsync(fn)` capture thrown errors inside a result instead of throwing.
-- `map`, `mapErr`, and `mapAsync` transform successful values or errors while leaving the other branch untouched.
-- `unwrap`, `unwrapOr`, and `expect` retrieve the success value with different fallback strategies.
-- `match`, `inspect`, and predicate helpers such as `isOkAnd` simplify ergonomic branching and side effects.
+Use the fluent helpers to keep control flow declarative:
+
+```ts
+const message = Result.from(() => maybeFailingSyncWork())
+  .inspect((value) => console.log('success', value))
+  .inspectErr((error) => console.warn('error', error))
+  .match({
+    ok: (value) => `Finished with ${value}`,
+    err: (error) => `Could not finish: ${error.message}`,
+  });
+```
+
+When you only need booleans, `isOkAnd` and `isErrAnd` narrow types for you:
+
+```ts
+const result = Result.from(() => findUser(id));
+
+if (result.isOkAnd((user) => user.isActive)) {
+  // `user` is inferred as active here
+}
+```
+
+## API Overview
+
+### Static helpers
+
+| Helper | Description |
+| --- | --- |
+| `Result.ok(value)` | Wrap a successful value. |
+| `Result.err(error)` | Wrap an error payload. |
+| `Result.from(fn)` | Capture thrown errors from a synchronous function. |
+| `Result.fromAsync(fn)` | Capture thrown errors or rejections from an async function. |
+| `Result.fromPromise(promise)` | Convert an existing promise result into `Result`. |
+
+### Instance helpers
+
+| Helper | Description |
+| --- | --- |
+| `ok`, `error`, `value` | Accessors for the internal state. |
+| `map`, `mapAsync` | Transform the success branch. |
+| `mapErr` | Transform the error branch. |
+| `unwrap`, `unwrapOr`, `expect` | Retrieve the value with configurable fallbacks. |
+| `match` | Exhaustively branch on success or failure. |
+| `inspect`, `inspectErr` | Run side effects without changing the result. |
+| `isOkAnd`, `isErrAnd` | Predicates that also refine the carried types. |
+| `[Symbol.iterator]` | Destructure into `[value, error]` when needed. |
+
+## Typing Tips
+
+The error type is generic, so you can model domain-specific failures:
+
+```ts
+type ParseError =
+  | { kind: 'invalid-number'; input: string }
+  | { kind: 'negative-number'; input: number };
+
+function parsePositiveInt(input: string): Result<number, ParseError> {
+  return Result.from(() => {
+    const parsed = Number.parseInt(input, 10);
+    if (Number.isNaN(parsed)) {
+      throw { kind: 'invalid-number', input } satisfies ParseError;
+    }
+    if (parsed < 0) {
+      throw { kind: 'negative-number', input: parsed } satisfies ParseError;
+    }
+    return parsed;
+  });
+}
+```
+
+TypeScript infers `Result<number, ParseError>` for every helper chained after `parsePositiveInt`, so you keep compile-time guarantees across the call site.
+
+## Distribution Targets
+
+The package exports multiple build artifacts so you can choose what works best for your tooling:
+
+- ES modules at `ts-result` (default `import`).
+- CommonJS at `ts-result` via `require`.
+- Browser-ready UMD bundle at `ts-result/umd`.
+- Minified IIFE bundle at `ts-result/iife` for quick `<script>` usage.
+- Type definitions at `ts-result` or `ts-result/index.d.ts`.
+
+Tree-shaking works out of the box because the implementation is small and side-effect free.
